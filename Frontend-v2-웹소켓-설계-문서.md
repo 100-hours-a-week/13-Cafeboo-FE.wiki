@@ -163,6 +163,28 @@ client.subscribe(`/sub/chat/room/${roomId}/users`, (message) => {
 });
 ```
 
+### 6. 채팅방 리스트(탭 전환)
+
+```tsx
+useEffect(() => {
+  if (!client.connected) return;
+
+  // 이전 구독 해제
+  previousSubscription?.unsubscribe();
+
+  const newSub = client.subscribe(`/sub/chat/rooms/${tab}`, (message) => {
+    const rooms = JSON.parse(message.body);
+    setRooms(rooms);
+  });
+
+  setPreviousSubscription(newSub);
+
+  return () => {
+    newSub.unsubscribe(); 
+  };
+}, [tab]);
+```
+
 <br>
 
 ## 상태 관리 구조
