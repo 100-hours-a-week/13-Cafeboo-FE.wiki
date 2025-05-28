@@ -1,4 +1,4 @@
-
+# CafeBoo 프론트엔드 웹소켓 설계 문서
 [노션 페이지 상세 설명](https://quill-unicorn-b73.notion.site/CafeBoo-2011411c5f5580d6b0eedcac0448a815?pvs=4)
 
 <br>
